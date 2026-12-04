@@ -635,6 +635,11 @@ class bookmarks_ui
 	{
 		$bm_id = $_GET['bm_id'];
 		$bookmark = $this->bo->read($bm_id);
+		// read() returns the bookmark with its rights: no redirect (and no visit recorded) without read rights
+		if (!$bookmark || empty($bookmark[Api\Acl::READ]))
+		{
+			throw new Api\Exception\NoPermission();
+		}
 		$this->bo->updatetimestamp($bm_id, time());
 		// dont htmlspecialchars the url (!)
 		$GLOBALS['egw']->redirect(htmlspecialchars_decode($bookmark['url']));

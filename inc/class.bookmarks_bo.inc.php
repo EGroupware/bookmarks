@@ -327,7 +327,8 @@ use EGroupware\Api\Vfs;
 		*/
 		public function link_title($id) {
 			$bookmark = $this->so->read($id);
-			return $bookmark['name'];
+			// no title of a bookmark the user can not read
+			return $bookmark && $this->check_perms2($bookmark['owner'], $bookmark['access'], Acl::READ) ? $bookmark['name'] : false;
 		}
 
 		/**
